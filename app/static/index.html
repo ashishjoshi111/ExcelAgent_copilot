@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Data Analyst</title>
+  <link rel="stylesheet" href="/static/taskpane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <script defer src="/static/taskpane.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">EXCEL DATA ANALYST</p>
+      <h1>Ask your data</h1>
+      <p class="intro">Select a range in Excel, preview it, then ask for an analysis.</p>
+    </header>
+
+    <section class="card" aria-labelledby="selection-heading">
+      <div class="section-heading">
+        <h2 id="selection-heading">1. Choose data</h2>
+        <button id="load-selection" class="secondary" type="button">Load selection</button>
+      </div>
+      <p id="selection-meta" class="muted">No range loaded yet.</p>
+      <div id="preview" class="preview" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="prompt-heading">
+      <h2 id="prompt-heading">2. Ask a question</h2>
+      <label for="prompt">What would you like to learn?</label>
+      <textarea id="prompt" maxlength="2000" rows="4" placeholder="Example: Compare sales by region and call out unusual changes."></textarea>
+      <p class="privacy-note">Only the loaded range and your prompt are sent to the configured LLM provider when you analyze.</p>
+      <button id="analyze" type="button" disabled>Analyze with AI</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="result-section" class="card result" aria-labelledby="result-title" hidden>
+      <div class="section-heading">
+        <h2 id="result-title">Analysis</h2>
+        <button id="download" class="secondary" type="button">Download HTML</button>
+      </div>
+      <div id="result-content"></div>
+    </section>
+  </main>
+</body>
+</html>

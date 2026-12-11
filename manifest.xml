@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="TaskPaneApp">
+  <Id>f2276c56-89b2-48aa-b8be-e4e09bcf1d83</Id>
+  <Version>1.0.1.0</Version>
+  <ProviderName>Local Excel Data Analyst</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Excel Data Analyst"/>
+  <Description DefaultValue="Analyze selected spreadsheet data with an LLM."/>
+  <IconUrl DefaultValue="http://localhost:8000/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="http://localhost:8000/icon-80.png"/>
+  <SupportUrl DefaultValue="http://localhost:8000/"/>
+  <AppDomains>
+    <AppDomain>http://localhost:8000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="ExcelApi" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="http://localhost:8000/"/>
+  </DefaultSettings>
+  <Permissions>ReadDocument</Permissions>
+</OfficeApp>
