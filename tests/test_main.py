@@ -77,7 +77,14 @@ class ReportTests(unittest.TestCase):
             ]
         }
         with (
-            patch.dict(os.environ, {"LLM_API_KEY": "test-key"}),
+            patch.dict(
+                os.environ,
+                {
+                    "LLM_PROVIDER": "openai",
+                    "LLM_API_KEY": "test-key",
+                    "LLM_BASE_URL": "https://api.openai.com/v1",
+                },
+            ),
             patch("app.main.urlopen") as open_url,
         ):
             open_url.return_value.__enter__.return_value.read.return_value = json.dumps(
@@ -95,6 +102,11 @@ class ReportTests(unittest.TestCase):
         self.assertIn("&lt;b&gt;Sales&lt;/b&gt;", result["report_html"])
         self.assertEqual(result["findings"], ["Strongest region: West."])
         self.assertTrue(open_url.called)
+        provider_request = open_url.call_args.args[0]
+        self.assertEqual(
+            provider_request.full_url,
+            "https://api.openai.com/v1/chat/completions",
+        )
 
     def test_anthropic_provider_uses_messages_api_and_parses_text_block(self) -> None:
         provider_response = {
@@ -158,6 +170,8 @@ class ReportTests(unittest.TestCase):
         self.assertIsNotNone(requirements)
         excel_api = requirements.find(f"{namespace}Sets/{namespace}Set")
         self.assertEqual(excel_api.attrib["Name"], "ExcelApi")
+        source = root.find(f"{namespace}DefaultSettings/{namespace}SourceLocation")
+        self.assertTrue(source.attrib["DefaultValue"].startswith("https://localhost:8000/"))
 
 
 if __name__ == "__main__":

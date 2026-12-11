@@ -24,7 +24,7 @@ MAX_CELLS = 10_000
 MAX_TEXT_CHARACTERS = 100_000
 logger = logging.getLogger(__name__)
 
-load_dotenv()
+load_dotenv(ROOT_DIR.parent / ".env")
 
 app = FastAPI(title="Excel Data Analyst")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")

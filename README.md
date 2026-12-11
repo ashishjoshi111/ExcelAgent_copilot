@@ -34,13 +34,19 @@ Use a Claude model identifier available to your Anthropic account. If `.env` alr
 
 For other OpenAI-compatible providers, leave `LLM_PROVIDER=openai`, set `LLM_BASE_URL` to that provider's API root, and set `LLM_MODEL` to a model it supports.
 
-Start the local app:
+Generate and trust a local HTTPS development certificate (this adds a local development CA to your Windows current-user trusted root store):
 
 ```powershell
-python -m uvicorn app.main:app --host localhost --port 8000 --reload
+.\scripts\setup-dev-cert.cmd
 ```
 
-Open `http://localhost:8000/api/health` to check that the service is running and the LLM key is configured.
+Start the HTTPS service:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --ssl-certfile .certs\localhost-cert.pem --ssl-keyfile .certs\localhost-key.pem
+```
+
+Open `https://localhost:8000/api/health` to check that the service is running and the LLM key is configured. The manifest uses this HTTPS URL for the task pane and icons.
 
 ## Load the add-in in Excel
 
@@ -48,7 +54,7 @@ Keep the Python server running. The manifest is an Office.js XML manifest; it is
 
 ### Excel for the web
 
-Open a workbook in Excel on the web, then choose **Home → Add-ins → More Settings → Upload My Add-in** and select `manifest.xml`. The add-in's task pane URL is `http://localhost:8000`, so open Excel on the same computer that is running the local server. Office may require HTTPS depending on your platform, browser, or organization policy.
+Open a workbook in Excel on the web, then choose **Home → Add-ins → More Settings → Upload My Add-in** and select `manifest.xml`. The add-in's task pane URL is `https://localhost:8000`, so open Excel on the same computer that is running the local server.
 
 ### Excel desktop for Windows
 
@@ -59,7 +65,7 @@ Use an Office trusted add-in catalog backed by a shared folder:
 3. Enter the shared folder's UNC path under **Catalog Url**, choose **Add catalog**, check **Show in Menu**, and confirm the dialogs.
 4. Close and reopen Excel. Choose **Insert → My Add-ins → Shared Folder**, then select the add-in.
 
-The manifest points to `http://localhost:8000` for local development. Office may require you to trust a localhost development certificate or use HTTPS depending on your Excel platform and policy.
+The manifest points to `https://localhost:8000` for local development. Run the certificate setup script and start the HTTPS server before sideloading or opening the add-in. If your organization manages trusted certificates, contact your administrator rather than bypassing certificate warnings.
 
 In the task pane, select a range including column headers and at least one data row, choose **Load selection**, review the preview, enter a question, and choose **Analyze with AI**. Only the loaded selection and the question are sent to the configured provider. The response is displayed as text and can be downloaded as an HTML report.
 
